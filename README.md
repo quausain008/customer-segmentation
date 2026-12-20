@@ -133,6 +133,4 @@ The tutorial helped me understand the concepts and workflow of customer segmenta
 
 **Quausain Khan**
 
-BCA Student | University of Lucknow
-
 [LinkedIn](https://www.linkedin.com/in/quausain-khan)
