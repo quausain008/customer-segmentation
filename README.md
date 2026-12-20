@@ -1,17 +1,21 @@
 # Customer Segmentation with K-Means
 
-Segmenting 2,212 retail customers into six actionable groups, with a recommended marketing action for each, and a Streamlit app that predicts the segment of a new customer.
+A machine learning project that segments 2,212 retail customers into six actionable groups, provides targeted marketing recommendations for each segment, and includes a Streamlit application to predict the segment of a new customer.
 
-**Live demo:** [add your Streamlit link here after deploying]
+**Live Demo:** [Customer Segmentation App](https://customer-segmentation-dxqxytvett3qfd49umexrj.streamlit.app/)
 
-## Business problem
+**GitHub Repository:** [View Source Code](https://github.com/quausain008/customer-segmentation)
 
-A retailer treats all customers the same, so marketing budget is spread thin. Which customers drive revenue, which ones are worth a win-back campaign, and which channel suits each group?
+## Business Problem
 
-## Key findings
+A retailer treats all customers the same, spreading its marketing budget across customers with different purchasing behaviours. Which customers drive revenue? Which ones need win-back campaigns? Which marketing channels are most suitable for each group?
+
+This project uses K-Means clustering to identify customer segments and recommend targeted marketing strategies.
+
+## Key Findings
 
 | Segment | Customers | % of customers | % of spending | Avg. income | Avg. spending |
-|---|---|---|---|---|---|
+|---|---:|---:|---:|---:|---:|
 | Premium Spenders | 336 | 15.2% | 32.6% | 76,376 | 1,302 |
 | Affluent Seniors | 321 | 14.5% | 28.9% | 73,919 | 1,208 |
 | Active Online Shoppers | 429 | 19.4% | 27.9% | 59,483 | 873 |
@@ -19,68 +23,116 @@ A retailer treats all customers the same, so marketing budget is spread thin. Wh
 | Lapsing Budget Customers | 356 | 16.1% | 2.9% | 32,343 | 110 |
 | Recent Budget Customers | 444 | 20.1% | 3.5% | 32,338 | 105 |
 
-- Three segments (Premium Spenders, Affluent Seniors, Active Online Shoppers) are **49.1% of customers but 89.4% of spending**. Retaining them matters most.
-- The three budget segments are about half of the customer base but only **10.7% of spending**, so they should be served through low-cost channels such as email.
-- The two high-spending groups differ in age and channel: younger *Premium Spenders* and older, store-focused *Affluent Seniors* need different campaigns even though both spend a lot.
+### Business Insights
+
+- Three segments (Premium Spenders, Affluent Seniors and Active Online Shoppers) represent **49.1% of customers but 89.4% of total spending**. Retaining these customers is a major business priority.
+- The three budget segments account for approximately half of the customer base but only **10.7% of spending**. Low-cost marketing channels, such as email, may be more suitable.
+- Premium Spenders and Affluent Seniors have different age and shopping-channel characteristics, so they require different marketing strategies despite both being high-spending groups.
 
 ![Share of customers vs share of spending](assets/customers_vs_spending.png)
 
 ![Customer segments in PCA space](assets/pca_segments.png)
 
-The recommended marketing action for each segment is stored in [`segments.py`](segments.py) and shown in the app.
+Marketing recommendations for each segment are defined in [`segments.py`](segments.py) and displayed in the Streamlit application.
 
 ## Approach
 
-1. **Cleaning:** dropped 24 rows with missing income and 4 invalid records (three impossible birth years from 1893 to 1900, one income of 666,666). Left in, the income outlier distorts the scaling.
-2. **Feature engineering:** `Age`, `Total_Spending` (sum of the six product categories).
-3. **EDA:** distributions, correlations, spending and campaign acceptance by demographic group (see the notebook).
-4. **Modelling:** seven features (`Age`, `Income`, `Total_Spending`, `NumWebPurchases`, `NumStorePurchases`, `NumWebVisitsMonth`, `Recency`), standardised, then K-Means with k=6.
-5. **Interpretation:** profiled each cluster, named the segments and wrote an action for each.
-6. **Deployment:** Streamlit app that scores a new customer and shows the segment, its profile and the recommended action.
+1. **Data Cleaning:** Removed 24 rows with missing income and 4 invalid records (three impossible birth years between 1893 and 1900, and one income value of 666,666).
+2. **Feature Engineering:** Created `Age` and `Total_Spending` (sum of the six product categories).
+3. **Exploratory Data Analysis:** Analysed distributions, correlations, spending patterns and campaign acceptance across demographic groups.
+4. **Modelling:** Selected seven features: `Age`, `Income`, `Total_Spending`, `NumWebPurchases`, `NumStorePurchases`, `NumWebVisitsMonth` and `Recency`. Standardised the features and applied K-Means clustering with k=6.
+5. **Segment Interpretation:** Analysed cluster profiles, assigned meaningful segment names and developed marketing recommendations.
+6. **Deployment:** Developed a Streamlit application that predicts a new customer's segment and displays the segment profile and recommended marketing action.
 
-## Choosing the number of clusters
+## Choosing the Number of Clusters
 
-![Elbow and silhouette](assets/choosing_k.png)
+![Elbow and silhouette analysis](assets/choosing_k.png)
 
-The elbow curve has no sharp bend, and silhouette scores are highest at k=2 (0.328) and k=3 (0.266) and flat from k=4 onwards (k=6: 0.184). This means the segments **overlap**, which is typical for behavioural data. I chose k=6 because it gives specific groups that can be targeted differently (for example *Recent* vs *Lapsing* budget customers, which only differ in recency). If you only need a coarse split, k=3 is the statistically stronger option.
+The elbow curve does not show a sharp bend. Silhouette scores are highest at k=2 (0.328) and k=3 (0.266), then remain relatively low from k=4 onwards (k=6: 0.184).
 
-## Project structure
+This indicates overlapping customer segments, which is common in behavioural data.
 
-```
+I selected **k=6** because it provides more specific customer groups that can be targeted with different marketing strategies. For example, Recent Budget Customers and Lapsing Budget Customers can be distinguished by recency.
+
+For a simpler, broader segmentation, k=3 is the statistically stronger option based on silhouette score.
+
+## Project Structure
+
+```text
 customer-segmentation/
-├── app.py               # Streamlit app
-├── train.py             # trains the model, saves models/ and assets/
-├── segments.py          # shared cleaning, features, segment names and actions
-├── notebooks/           # exploratory analysis and modelling
-├── data/                # raw dataset
-├── models/              # kmeans_model.pkl, scaler.pkl, segment_info.json
-├── assets/              # charts used in this README
-└── pyproject.toml
+├── app.py
+├── train.py
+├── segments.py
+├── requirements.txt
+├── pyproject.toml
+├── README.md
+├── notebooks/
+│   └── customer_segmentation.ipynb
+├── data/
+│   └── customer_segmentation.csv
+├── models/
+│   ├── kmeans_model.pkl
+│   ├── scaler.pkl
+│   └── segment_info.json
+└── assets/
+    ├── choosing_k.png
+    ├── customers_vs_spending.png
+    └── pca_segments.png
 ```
 
-## Run locally
+## Run Locally
 
-Requires [uv](https://docs.astral.sh/uv/) and Python 3.13+.
+**Requirements:** Python 3.13+ and pip.
+
+Clone the repository:
 
 ```bash
-git clone https://github.com/<your-username>/customer-segmentation.git
+git clone https://github.com/quausain008/customer-segmentation.git
 cd customer-segmentation
-uv sync
-uv run python train.py        # trains the model and regenerates models/ and assets/
-uv run streamlit run app.py   # opens the app in your browser
 ```
 
-## Limitations and next steps
+Create and activate a virtual environment:
 
-- Silhouette score of 0.184 shows overlapping segments. Segments are descriptive groupings, not sharp boundaries.
-- Ages are calculated against 2025. The data was collected around 2012 to 2014, so the segments describe that customer base.
-- Next: test segment stability across random seeds and samples, compare with hierarchical clustering or a Gaussian mixture, and add RFM-style features such as purchase frequency per category.
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
 
-## Dataset and acknowledgements
+Install dependencies:
 
-- Dataset: Customer Personality Analysis (marketing campaign data) from Kaggle. Please check the licence on its Kaggle page.
-- Built while following a tutorial: [add tutorial title and link]. I extended it with outlier removal, silhouette-based validation of k, rule-based segment naming, marketing recommendations and a deployed app.
+```bash
+pip install -r requirements.txt
+```
+
+Train the model (optional, as trained model files are already included):
+
+```bash
+python train.py
+```
+
+Run the Streamlit application:
+
+```bash
+streamlit run app.py
+```
+
+## Limitations and Next Steps
+
+- The silhouette score of 0.184 indicates overlapping segments. These are descriptive customer groupings rather than sharply separated clusters.
+- Age is calculated against 2025, while the dataset was collected around 2012–2014. Therefore, the segments describe the customer base represented by that historical dataset.
+- Future improvements could include testing segment stability across random seeds and samples, comparing hierarchical clustering and Gaussian mixture models, and adding RFM-style features.
+
+## Dataset and Acknowledgements
+
+- **Dataset:** [Customer Segmentation – Clustering (Kaggle)](https://www.kaggle.com/datasets/vishakhdapat/customer-segmentation-clustering). Refer to the Kaggle page for licensing and usage terms.
+- **Learning Resource:** [Customer Segmentation Using Machine Learning (K-Means Clustering)](https://www.youtube.com/watch?v=-LGwdrajMZ0).
+
+The tutorial helped me understand the concepts and workflow of customer segmentation using K-Means clustering. I then applied these learnings to my own project, including data cleaning, feature engineering, model evaluation, customer segment interpretation, business insights, marketing recommendations and Streamlit application development.
 
 ## Author
 
-[Your name] · BCA student, University of Lucknow · [LinkedIn link]
+**Quausain Khan**
+
+BCA Student | University of Lucknow
+
+[LinkedIn](https://www.linkedin.com/in/quausain-khan)
