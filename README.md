@@ -4,6 +4,8 @@ A machine learning project that segments 2,212 retail customers into six actiona
 
 **Live Demo:** [Customer Segmentation App](https://customer-segmentation-dxqxytvett3qfd49umexrj.streamlit.app/)
 
+![App screenshot](assets/app_ss.png)
+
 **GitHub Repository:** [View Source Code](https://github.com/quausain008/customer-segmentation)
 
 ## Business Problem
@@ -32,6 +34,8 @@ This project uses K-Means clustering to identify customer segments and recommend
 ![Share of customers vs share of spending](assets/customers_vs_spending.png)
 
 ![Customer segments in PCA space](assets/pca_segments.png)
+
+PCA compresses seven features into two axes, so some overlap is expected. This matches the silhouette score of 0.18.
 
 Marketing recommendations for each segment are defined in [`segments.py`](segments.py) and displayed in the Streamlit application.
 
@@ -124,7 +128,7 @@ streamlit run app.py
 
 ## Dataset and Acknowledgements
 
-- **Dataset:** [Customer Segmentation – Clustering (Kaggle)](https://www.kaggle.com/datasets/vishakhdapat/customer-segmentation-clustering). Refer to the Kaggle page for licensing and usage terms.
+- Dataset: [Customer Segmentation – Clustering (Kaggle)](https://www.kaggle.com/datasets/vishakhdapat/customer-segmentation-clustering), by vishakhdapat, licensed under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). A copy is included in `data/` for reproducibility.
 - **Learning Resource:** [Customer Segmentation Using Machine Learning (K-Means Clustering)](https://www.youtube.com/watch?v=-LGwdrajMZ0).
 
 The tutorial helped me understand the concepts and workflow of customer segmentation using K-Means clustering. I then applied these learnings to my own project, including data cleaning, feature engineering, model evaluation, customer segment interpretation, business insights, marketing recommendations and Streamlit application development.
