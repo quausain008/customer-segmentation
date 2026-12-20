@@ -1,0 +1,126 @@
+{
+  "n_customers": 2212,
+  "silhouette": 0.184,
+  "silhouette_by_k": {
+    "2": 0.328,
+    "3": 0.266,
+    "4": 0.193,
+    "5": 0.189,
+    "6": 0.184,
+    "7": 0.183,
+    "8": 0.182
+  },
+  "features": [
+    "Age",
+    "Income",
+    "Total_Spending",
+    "NumWebPurchases",
+    "NumStorePurchases",
+    "NumWebVisitsMonth",
+    "Recency"
+  ],
+  "clusters": {
+    "0": {
+      "name": "Premium Spenders",
+      "description": "High income, highest spending, buy mostly in store, rarely browse the website.",
+      "action": "Run a VIP loyalty programme with early access to premium wine and gold products. These customers are the revenue core, so retention matters more than discounts.",
+      "customers": 336,
+      "customer_share_pct": 15.2,
+      "spend_share_pct": 32.6,
+      "profile": {
+        "Age": 46.2,
+        "Income": 76375.5,
+        "Total_Spending": 1301.9,
+        "NumWebPurchases": 4.7,
+        "NumStorePurchases": 8.6,
+        "NumWebVisitsMonth": 2.7,
+        "Recency": 50.2
+      }
+    },
+    "2": {
+      "name": "Affluent Seniors",
+      "description": "Older, high income and high spending, store-focused with few web visits.",
+      "action": "Reach them through in-store service, catalogues and direct mail. Offer wine and meat bundles rather than online promotions.",
+      "customers": 321,
+      "customer_share_pct": 14.5,
+      "spend_share_pct": 28.9,
+      "profile": {
+        "Age": 69.2,
+        "Income": 73918.8,
+        "Total_Spending": 1208.4,
+        "NumWebPurchases": 4.7,
+        "NumStorePurchases": 8.5,
+        "NumWebVisitsMonth": 2.7,
+        "Recency": 52.6
+      }
+    },
+    "3": {
+      "name": "Active Online Shoppers",
+      "description": "Mid-to-high income, high spending, the most web purchases and many web visits.",
+      "action": "Use web-first marketing: personalised emails, free-shipping thresholds, online-only bundles and retargeting of abandoned visits.",
+      "customers": 429,
+      "customer_share_pct": 19.4,
+      "spend_share_pct": 27.9,
+      "profile": {
+        "Age": 59.0,
+        "Income": 59483.0,
+        "Total_Spending": 873.2,
+        "NumWebPurchases": 7.8,
+        "NumStorePurchases": 7.9,
+        "NumWebVisitsMonth": 6.4,
+        "Recency": 44.6
+      }
+    },
+    "1": {
+      "name": "Older Budget Shoppers",
+      "description": "Older, moderate income, low spending, many web visits but few purchases.",
+      "action": "Offer value bundles and seasonal discounts through low-cost channels such as email. They browse a lot, so a clear price incentive may convert them.",
+      "customers": 326,
+      "customer_share_pct": 14.7,
+      "spend_share_pct": 4.3,
+      "profile": {
+        "Age": 67.5,
+        "Income": 43413.0,
+        "Total_Spending": 175.8,
+        "NumWebPurchases": 2.6,
+        "NumStorePurchases": 4.0,
+        "NumWebVisitsMonth": 5.4,
+        "Recency": 52.6
+      }
+    },
+    "4": {
+      "name": "Recent Budget Customers",
+      "description": "Low income and low spending, but they purchased very recently.",
+      "action": "Send onboarding and second-purchase nudges with entry-level offers, while they are still engaged.",
+      "customers": 444,
+      "customer_share_pct": 20.1,
+      "spend_share_pct": 3.5,
+      "profile": {
+        "Age": 48.7,
+        "Income": 32337.8,
+        "Total_Spending": 105.2,
+        "NumWebPurchases": 2.1,
+        "NumStorePurchases": 3.2,
+        "NumWebVisitsMonth": 6.7,
+        "Recency": 24.5
+      }
+    },
+    "5": {
+      "name": "Lapsing Budget Customers",
+      "description": "Low income, low spending, and have not bought for a long time.",
+      "action": "Run a low-cost win-back email with a time-limited offer. If they do not respond, stop spending marketing budget on them.",
+      "customers": 356,
+      "customer_share_pct": 16.1,
+      "spend_share_pct": 2.9,
+      "profile": {
+        "Age": 48.8,
+        "Income": 32342.7,
+        "Total_Spending": 110.5,
+        "NumWebPurchases": 2.3,
+        "NumStorePurchases": 3.2,
+        "NumWebVisitsMonth": 7.1,
+        "Recency": 77.3
+      }
+    }
+  }
+}
