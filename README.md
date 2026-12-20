@@ -4,7 +4,8 @@ A machine learning project that segments 2,212 retail customers into six actiona
 
 **Live Demo:** [Customer Segmentation App](https://customer-segmentation-dxqxytvett3qfd49umexrj.streamlit.app/)
 
-![App screenshot](assets/app_ss.png)
+![App input form](assets/app_input.png)
+![Prediction result](assets/app_result.png)
 
 **GitHub Repository:** [View Source Code](https://github.com/quausain008/customer-segmentation)
 
